@@ -1,0 +1,2 @@
+import{t as e}from"./rolldown-runtime.Bi-D_2cA.mjs";function t(e,t){return{description:`Driving behavioural change for one billion people. `,favicon:`/offline/framerusercontent.com/assets/KAa6VgdvV8bLALIzNxZGRkpVHbk.png`,robots:`max-image-preview:large`,socialImage:`/offline/framerusercontent.com/assets/O2XscfnSmuaeTd4vi1bC2dW4s.png`,title:`Recykal | Sustainable Circularity`}}function n(){return(n=e((()=>{})))()}export{t as n,n as t};
+//# sourceMappingURL=shared-lib.BSdCKzd3.mjs.map

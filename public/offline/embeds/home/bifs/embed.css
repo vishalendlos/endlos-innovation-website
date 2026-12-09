@@ -1,0 +1,5 @@
+/* Only what the embedded player adds on top of css/style.css */
+html, body { height: 100%; overflow: hidden; background: #F4F7FF; }
+.load-bar { height: 10px; border-radius: 999px; background: var(--pastel-100); overflow: hidden; margin: 20px 0 12px; }
+.load-bar i { display: block; height: 100%; width: 0; background: var(--blue); border-radius: 999px; transition: width .2s ease; }
+.load-txt { text-align: center; font-size: .9rem; color: var(--muted); }

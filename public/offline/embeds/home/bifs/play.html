@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bin It For Six</title>
+  <!-- The innings player for the main page. This is Alok's "Bin It For Six" engine (game.js, assets.js, items.js and the
+       style.css game screens) with only the play screen kept. The page around it (name, city, leaderboard, result) lives in
+       the main site, so this file reports the finished innings to the parent with postMessage (see js/embed.js). -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="/offline/embeds/fonts-1.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=5">
+  <link rel="stylesheet" href="embed.css?v=1">
+</head>
+<body class="embed">
+  <div class="game" id="game" role="application" aria-label="Bin It For Six">
+
+    <!-- Loading (the stadium downloads once, then the innings starts by itself) -->
+    <section class="screen screen--entry" id="scrLoad">
+      <button class="icon-btn icon-btn--close" data-close aria-label="Close game">✕</button>
+      <div class="entry">
+        <img class="entry__coach" src="assets/sachin-coach.webp" alt="" width="480" height="304">
+        <div class="entry__card">
+          <p class="kicker">Sachin's Segregation Super Over</p>
+          <h2 class="entry__title">Bin It <em>For Six</em></h2>
+          <div class="load-bar" aria-hidden="true"><i id="loadBar"></i></div>
+          <p class="load-txt" id="loadTxt" role="status">Getting the stadium ready… 0%</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Play -->
+    <section class="screen screen--play" id="scrPlay" hidden>
+      <canvas id="gameCanvas" aria-label="Game field. Swipe towards a bin to hit the ball."></canvas>
+      <div class="hud">
+        <div class="hud__score"><span id="hudRuns">0</span><small>/<span id="hudWkts">0</span></small></div>
+        <div class="hud__over">
+          <span class="hud__label">Over <b id="hudOver">0.0</b></span>
+          <div class="hud__balls" id="hudBalls"></div>
+        </div>
+        <div class="hud__actions">
+          <button class="icon-btn" id="btnMute" aria-label="Mute sound">🔊</button>
+          <button class="icon-btn" data-close aria-label="Quit game">✕</button>
+        </div>
+      </div>
+      <div class="mult" id="hudMult" hidden>2X · Master Blaster</div>
+      <div class="incoming" id="incoming" hidden>
+        <div class="incoming__art" id="incomingArt"></div>
+        <div><small>Incoming</small><b id="incomingName">—</b></div>
+      </div>
+      <div class="banner" id="overBanner" hidden><b id="overBannerTitle"></b><span id="overBannerSub"></span></div>
+      <div class="callout" id="callout" hidden><b id="calloutTitle"></b><span id="calloutSub"></span></div>
+      <div class="coach" id="coach" hidden>
+        <img src="assets/sachin-coach.webp" alt="" width="480" height="304">
+        <p id="coachText"></p>
+      </div>
+      <p class="play-hint" id="playHint" hidden></p>
+    </section>
+  </div>
+
+  <script src="js/assets.js?v=1"></script>
+  <script src="js/items.js?v=1"></script>
+  <script src="js/game.js?v=1"></script>
+  <script src="js/embed.js?v=2"></script>
+</body>
+</html>
